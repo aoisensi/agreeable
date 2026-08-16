@@ -1,3 +1,4 @@
+import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
@@ -8,6 +9,13 @@ class App extends HookWidget {
   Widget build(BuildContext context) {
     final toggle = useState(true);
     final night = useState(false);
+    /*
+    * Toggle Chan (love the name (❁´◡`❁) )
+    * NOW HAS SOUND EFFECTSSSSSSS (～￣▽￣)～
+    * -- Issa Loubani (your average friendly neighborhood developer ヾ(•ω•`)o)
+    * */
+    final meow = useMemoized(() => AudioPlayer()..setReleaseMode(ReleaseMode.stop));
+    useEffect(() => meow.dispose, [meow]);
 
     return MaterialApp(
       home: Scaffold(
@@ -35,7 +43,12 @@ class App extends HookWidget {
               value: toggle.value,
               onChanged: (value) {
                 toggle.value = value;
+                // enjoy the sound effect (～￣▽￣)～
+                meow.stop();
+                meow.play(AssetSource('omori-meow.mp3'));
               },
+              // I know a bit japanese, name it super toggle chan (❁´◡`❁)
+              // Or don't your call ㄟ( ▔, ▔ )ㄏ
               title: Text('これはトグルちゃん'),
             ),
             Image.asset(
